@@ -1,0 +1,93 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const faqs = [
+  {
+    question: "What exactly is AI Ranking Skool?",
+    answer: "AI Ranking Skool is a premium learning community focused on AI-powered SEO. It includes 100+ tutorials, live Q&A sessions with founder Nico, automation playbooks, and a community of 5,900+ SEO professionals all learning to rank in AI-powered search engines like ChatGPT, Google, Perplexity, and Claude.",
+  },
+  {
+    question: "How is this different from regular SEO courses?",
+    answer: "Traditional SEO courses focus on Google only. AI Ranking Skool teaches you how to rank across all AI-powered search platforms, how to build entity authority that AI systems cite, and how to automate your workflows. It's community-driven, constantly updated, and built for the current reality of search.",
+  },
+  {
+    question: "Do I need technical SEO experience to join?",
+    answer: "No. Members range from complete beginners to seasoned SEO professionals. The tutorials are structured so beginners can follow along while advanced members find deep tactical value. The community and live Q&As adapt to wherever you are.",
+  },
+  {
+    question: "What do I get in the free community vs. premium?",
+    answer: "The free community gives you access to introductory tutorials, community discussions, and weekly strategy posts. Premium unlocks the full tutorial library (100+ videos), live weekly Q&A with Nico, AI automation playbooks, done-for-you templates, and priority support.",
+  },
+  {
+    question: "How quickly can I expect to see results?",
+    answer: "Members regularly report ranking improvements within 14-30 days of applying the strategies. The speed depends on your domain authority, content quality, and how quickly you implement. Many members see ChatGPT citations within the first week of following the citation optimization framework.",
+  },
+  {
+    question: "Can I cancel my premium membership anytime?",
+    answer: "Yes, absolutely. There are no contracts or commitments. Cancel anytime directly from your Skool account settings. You'll retain access until the end of your billing period.",
+  },
+];
+---
+
+<section class="py-32 px-6 md:px-12 bg-[var(--color-surface)]">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-16" data-fade-up>
+      <p class="font-mono text-xs text-[#4d65ff] tracking-widest uppercase mb-4">Common questions</p>
+      <h2 class="font-heading font-black text-4xl md:text-5xl text-[var(--color-bg)] tracking-tight">
+        Frequently asked
+        <span class="font-drama italic block" style="background: linear-gradient(135deg, #4d65ff, #00D084); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">questions.</span>
+      </h2>
+    </div>
+
+    <div class="space-y-3" id="faq-list">
+      {faqs.map((faq, i) => (
+        <div class="faq-item glass-card rounded-2xl border border-[var(--color-border)] overflow-hidden">
+          <button
+            class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left hover:bg-[rgba(77,101,255,0.04)] transition-colors"
+            aria-expanded="false"
+            data-index={i}
+          >
+            <span class="font-heading font-semibold text-[var(--color-bg)] text-sm md:text-base">{faq.question}</span>
+            <Icon name="ph:plus-bold" class="faq-icon size-4 text-[#4d65ff] shrink-0 transition-transform duration-300" />
+          </button>
+          <div class="faq-answer hidden px-6 pb-6">
+            <p class="text-[var(--color-muted)] text-sm leading-relaxed">{faq.answer}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  function initFAQ() {
+    const triggers = document.querySelectorAll('.faq-trigger');
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item') as HTMLElement;
+        const answer = item?.querySelector('.faq-answer') as HTMLElement;
+        const icon = trigger.querySelector('.faq-icon') as HTMLElement;
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+        // Close all others
+        document.querySelectorAll('.faq-trigger').forEach((t) => {
+          if (t !== trigger) {
+            t.setAttribute('aria-expanded', 'false');
+            const otherAnswer = t.closest('.faq-item')?.querySelector('.faq-answer') as HTMLElement;
+            const otherIcon = t.querySelector('.faq-icon') as HTMLElement;
+            if (otherAnswer) otherAnswer.classList.add('hidden');
+            if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+          }
+        });
+
+        // Toggle current
+        trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        if (answer) answer.classList.toggle('hidden');
+        if (icon) icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(45deg)';
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initFAQ);
+</script>

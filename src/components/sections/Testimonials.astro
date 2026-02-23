@@ -1,0 +1,106 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const testimonials = [
+  {
+    quote: "Went from position 47 to #3 in just 14 days using the AI citation optimization framework. This is the most practical SEO community I've ever joined.",
+    name: "Marcus T.",
+    role: "Digital Marketing Director",
+    initials: "MT",
+    color: "#4d65ff",
+    improvement: "#3 in 14 days",
+  },
+  {
+    quote: "The automation playbooks alone are worth 10x the monthly cost. I reduced my content production time by 90% while tripling organic traffic.",
+    name: "Sarah K.",
+    role: "SEO Agency Owner",
+    initials: "SK",
+    color: "#00D084",
+    improvement: "3x organic traffic",
+  },
+  {
+    quote: "Nico's live Q&As are pure gold. I got direct feedback on my strategy and ranked a client page in ChatGPT results within a week.",
+    name: "David R.",
+    role: "Freelance SEO Consultant",
+    initials: "DR",
+    color: "#4d65ff",
+    improvement: "ChatGPT ranked #1",
+  },
+  {
+    quote: "Finally a community that understands that AI search is the future. 90% reduction in my learning curve and my rankings speak for themselves.",
+    name: "Lisa M.",
+    role: "E-commerce Brand Owner",
+    initials: "LM",
+    color: "#00D084",
+    improvement: "+340% impressions",
+  },
+];
+---
+
+<section class="py-32 px-6 md:px-12 bg-[var(--color-surface)]">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16" data-fade-up>
+      <p class="font-mono text-xs text-[#4d65ff] tracking-widest uppercase mb-4">Member results</p>
+      <h2 class="font-heading font-black text-4xl md:text-5xl text-[var(--color-bg)] tracking-tight leading-tight">
+        Real people.
+        <span class="font-drama italic" style="background: linear-gradient(135deg, #4d65ff, #00D084); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"> Real rankings.</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      {testimonials.map((t) => (
+        <div class="card-lift glass-card rounded-[2rem] p-8 flex flex-col gap-6" data-testimonial>
+          <!-- Stars -->
+          <div class="flex items-center gap-1">
+            {[1,2,3,4,5].map(() => (
+              <Icon name="ph:star-fill" class="size-4 text-[#C9A84C]" />
+            ))}
+          </div>
+
+          <!-- Quote -->
+          <p class="text-[var(--color-bg)] text-base leading-relaxed flex-1">"{t.quote}"</p>
+
+          <!-- Result badge -->
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-medium w-fit" style={`color: ${t.color}; background: ${t.color}15; border: 1px solid ${t.color}30;`}>
+            <Icon name="ph:trend-up-bold" class="size-3.5" />
+            {t.improvement}
+          </div>
+
+          <!-- Author -->
+          <div class="flex items-center gap-3 pt-4 border-t border-[var(--color-border)]">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold text-white" style={`background: linear-gradient(135deg, ${t.color}, ${t.color === '#4d65ff' ? '#00D084' : '#4d65ff'});`}>
+              {t.initials}
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-[var(--color-bg)]">{t.name}</p>
+              <p class="text-xs text-[var(--color-muted)]">{t.role}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import ScrollTrigger from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initTestimonials() {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-testimonial]', {
+        scrollTrigger: { trigger: '[data-testimonial]', start: 'top 85%' },
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.15,
+        ease: 'power3.out',
+      });
+    });
+    document.addEventListener('astro:after-swap', () => ctx.revert(), { once: true });
+  }
+
+  document.addEventListener('astro:page-load', initTestimonials);
+</script>

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/sections/Navbar.astro';
+import Footer from '../components/sections/Footer.astro';
+import { Icon } from 'astro-icon/components';
+import { aboutPageSchema } from '../lib/schema';
+import { brand } from '../data/brand';
+
+const schema = aboutPageSchema({ ...brand, foundingYear: brand.foundingYear });
+---
+
+<BaseLayout
+  title="About — AI Ranking Skool"
+  description="Meet Nico, the founder of AI Ranking Skool. 10+ years of SEO expertise distilled into a community of 5,900+ members mastering AI-powered search."
+  schema={schema}
+>
+  <Navbar />
+
+  <main class="pt-40 pb-32 px-6 md:px-12">
+    <div class="max-w-4xl mx-auto">
+
+      <!-- Header -->
+      <div class="mb-20">
+        <p class="font-mono text-xs text-[#4d65ff] tracking-widest uppercase mb-4">About us</p>
+        <h1 class="font-heading font-black text-5xl md:text-7xl text-[var(--color-bg)] leading-tight tracking-tight mb-6">
+          Built by an SEO practitioner,
+          <span class="font-drama italic block" style="background: linear-gradient(135deg, #4d65ff, #00D084); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            for SEO practitioners.
+          </span>
+        </h1>
+        <p class="text-lg text-[var(--color-muted)] leading-relaxed max-w-2xl">
+          AI Ranking Skool was founded by Nicolas Gorrono (Nico) — a digital marketing expert with 10+ years of hands-on SEO experience who saw the shift coming before most did.
+        </p>
+      </div>
+
+      <!-- Founder section -->
+      <div class="glass-card rounded-[2rem] p-10 md:p-14 mb-12">
+        <div class="flex flex-col md:flex-row gap-10 items-start">
+          <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-2xl font-bold text-white shrink-0" style="background: linear-gradient(135deg, #4d65ff, #00D084);">
+            N
+          </div>
+          <div class="flex-1">
+            <h2 class="font-heading font-bold text-2xl text-[var(--color-bg)] mb-2">Nicolas Gorrono (Nico)</h2>
+            <p class="font-mono text-xs text-[#00D084] tracking-widest uppercase mb-6">Founder and Lead Instructor</p>
+            <div class="space-y-4 text-[var(--color-muted)] leading-relaxed">
+              <p>
+                When AI-powered search started reshaping how content gets discovered, Nico didn't wait for the industry to catch up. He started testing, iterating, and documenting what actually worked — ranking in ChatGPT, Perplexity, and the new generation of AI search engines.
+              </p>
+              <p>
+                AI Ranking Skool is the result of years of research, real client results, and a conviction that the best SEO education should be community-driven, constantly updated, and accessible to everyone — regardless of budget or technical background.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission -->
+      <div class="grid md:grid-cols-2 gap-6 mb-12">
+        {[
+          { icon: 'ph:target-bold', color: '#4d65ff', title: 'Our mission', body: 'Make AI-powered SEO strategies accessible to every business owner and marketing professional who needs to rank in modern search.' },
+          { icon: 'ph:users-three-bold', color: '#00D084', title: 'Our community', body: 'A growing network of 5,900+ SEO professionals, agency owners, and business builders all working toward the same goal: dominating AI-powered search.' },
+        ].map((item) => (
+          <div class="glass-card rounded-[2rem] p-8">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6" style={`background: ${item.color}18;`}>
+              <Icon name={item.icon} class="size-6" style={`color: ${item.color};`} />
+            </div>
+            <h3 class="font-heading font-bold text-lg text-[var(--color-bg)] mb-3">{item.title}</h3>
+            <p class="text-sm text-[var(--color-muted)] leading-relaxed">{item.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center glass-card rounded-[2rem] p-12">
+        <h3 class="font-heading font-bold text-2xl text-[var(--color-bg)] mb-4">Ready to join the community?</h3>
+        <p class="text-[var(--color-muted)] mb-8">Start free and upgrade when you're ready to accelerate.</p>
+        <a href="https://www.skool.com/ai-ranking-premium" class="btn-green inline-flex items-center gap-3 px-8 py-4 rounded-2xl text-white font-semibold" style="background: linear-gradient(135deg, #4d65ff, #00D084);">
+          Get Access Now
+          <Icon name="ph:arrow-right-bold" class="size-5" />
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,116 @@
+---
+import { Icon } from 'astro-icon/components';
+import { brand } from '../../data/brand';
+
+const socials = [
+  { icon: 'ph:facebook-logo-bold', href: 'https://www.facebook.com/airankingskool', label: 'Facebook' },
+  { icon: 'ph:instagram-logo-bold', href: 'https://www.instagram.com/airankingskool', label: 'Instagram' },
+  { icon: 'ph:tiktok-logo-bold', href: 'https://www.tiktok.com/@airankingskool', label: 'TikTok' },
+  { icon: 'ph:linkedin-logo-bold', href: 'https://www.linkedin.com/company/airankingskool', label: 'LinkedIn' },
+  { icon: 'ph:youtube-logo-bold', href: 'https://www.youtube.com/@airankingskool', label: 'YouTube' },
+];
+
+const nav = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Communities', href: '/communities/' },
+  { label: 'Blog', href: '/blog/' },
+];
+---
+
+<footer class="bg-[var(--color-surface)] rounded-t-[3rem] mt-0 px-6 md:px-12 pt-20 pb-10 border-t border-[var(--color-border)]">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Top grid -->
+    <div class="grid md:grid-cols-3 gap-12 mb-16">
+
+      <!-- Brand column -->
+      <div class="md:col-span-1">
+        <a href="/" class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#4d65ff] to-[#00D084] flex items-center justify-center">
+            <Icon name="ph:ranking-bold" class="size-4 text-white" />
+          </div>
+          <span class="font-heading font-bold text-[var(--color-bg)]">AI Ranking <span class="text-[#4d65ff]">Skool</span></span>
+        </a>
+        <p class="text-sm text-[var(--color-muted)] leading-relaxed mb-6 max-w-xs">
+          {brand.tagline}
+        </p>
+        <!-- Social links -->
+        <div class="flex items-center gap-3">
+          {socials.map((s) => (
+            <a
+              href={s.href}
+              aria-label={s.label}
+              class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-bg)] hover:border-[rgba(77,101,255,0.4)] transition-all duration-200"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name={s.icon} class="size-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Nav column -->
+      <div>
+        <p class="font-mono text-xs text-[var(--color-muted)] tracking-widest uppercase mb-6">Navigation</p>
+        <ul class="space-y-3">
+          {nav.map((item) => (
+            <li>
+              <a href={item.href} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-bg)] transition-colors">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- CTA column -->
+      <div>
+        <p class="font-mono text-xs text-[var(--color-muted)] tracking-widest uppercase mb-6">Get started</p>
+        <div class="space-y-3">
+          <a
+            href="https://www.skool.com/ai-ranking"
+            class="flex items-center gap-3 p-4 rounded-xl border border-[var(--color-border)] hover:border-[rgba(77,101,255,0.4)] transition-all duration-200 group"
+          >
+            <div class="w-8 h-8 rounded-lg bg-[rgba(77,101,255,0.1)] flex items-center justify-center shrink-0">
+              <Icon name="ph:users-bold" class="size-4 text-[#4d65ff]" />
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-[var(--color-bg)]">Free Community</p>
+              <p class="text-xs text-[var(--color-muted)]">Join 5,900+ members</p>
+            </div>
+          </a>
+          <a
+            href="https://www.skool.com/ai-ranking-premium"
+            class="flex items-center gap-3 p-4 rounded-xl border border-[rgba(0,208,132,0.3)] bg-[rgba(0,208,132,0.05)] hover:bg-[rgba(0,208,132,0.1)] transition-all duration-200"
+          >
+            <div class="w-8 h-8 rounded-lg bg-[rgba(0,208,132,0.15)] flex items-center justify-center shrink-0">
+              <Icon name="ph:crown-fill" class="size-4 text-[#00D084]" />
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-[var(--color-bg)]">Premium — $47/mo</p>
+              <p class="text-xs text-[var(--color-muted)]">Full access, cancel anytime</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="pt-8 border-t border-[var(--color-border)] flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#00D084] animate-pulse"></span>
+        <span class="font-mono text-xs text-[var(--color-muted)]">All systems operational</span>
+      </div>
+
+      <p class="text-xs text-[var(--color-muted)]">
+        &copy; {new Date().getFullYear()} AI Ranking Skool. All rights reserved.
+      </p>
+
+      <div class="flex items-center gap-4">
+        <a href="/privacy/" class="text-xs text-[var(--color-muted)] hover:text-[var(--color-bg)] transition-colors">Privacy</a>
+        <a href="/terms/" class="text-xs text-[var(--color-muted)] hover:text-[var(--color-bg)] transition-colors">Terms</a>
+      </div>
+    </div>
+
+  </div>
+</footer>

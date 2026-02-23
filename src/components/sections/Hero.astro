@@ -1,0 +1,116 @@
+---
+import { Icon } from 'astro-icon/components';
+import { brand } from '../../data/brand';
+---
+
+<section class="relative min-h-[100dvh] flex flex-col justify-end pb-24 px-6 md:px-12 overflow-hidden">
+  <!-- Sentinel for navbar -->
+  <div data-hero-sentinel class="absolute top-1/2 left-0 w-full h-1 pointer-events-none"></div>
+
+  <!-- Hero background -->
+  <img
+    src="/images/hero-bg.webp"
+    loading="eager"
+    fetchpriority="high"
+    alt="Abstract AI neural network visualization representing AI-powered search dominance"
+    class="absolute inset-0 w-full h-full object-cover"
+  />
+
+  <!-- Gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-t from-[#050B14] via-[#050B14]/60 to-[#050B14]/30"></div>
+
+  <!-- Grid overlay for depth -->
+  <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(rgba(77,101,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(77,101,255,0.5) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-6xl mx-auto w-full">
+    <!-- Eyebrow badge -->
+    <div data-hero-text class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[rgba(0,208,132,0.3)] bg-[rgba(0,208,132,0.08)] mb-8">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#00D084] animate-pulse"></span>
+      <span class="font-mono text-xs text-[#00D084] tracking-widest uppercase">5,900+ members ranking higher with AI</span>
+    </div>
+
+    <!-- Main headline -->
+    <h1 class="mb-6">
+      <span data-hero-text class="block font-heading font-black text-5xl md:text-7xl lg:text-8xl text-[var(--color-bg)] leading-[0.95] tracking-tight">
+        Rank #1 in
+      </span>
+      <span data-hero-text class="block font-drama italic text-5xl md:text-7xl lg:text-8xl leading-[0.95]" style="background: linear-gradient(135deg, #4d65ff 0%, #00D084 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+        AI-Powered Search.
+      </span>
+    </h1>
+
+    <!-- Sub-headline -->
+    <p data-hero-text class="max-w-2xl text-lg md:text-xl text-[var(--color-muted)] leading-relaxed mb-10">
+      Master AI-driven SEO strategies and automations used by 500+ premium members. Stop guessing. Start dominating ChatGPT, Google, and Perplexity.
+    </p>
+
+    <!-- CTA cluster -->
+    <div data-hero-text class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+      <a href="https://www.skool.com/ai-ranking-premium" class="btn-green group inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#4d65ff] to-[#00D084] text-white font-semibold text-base">
+        <span class="relative z-10">Get Access Now</span>
+        <Icon name="ph:arrow-right-bold" class="size-5 transition-transform group-hover:translate-x-1" />
+      </a>
+      <a href="https://www.skool.com/ai-ranking" class="group inline-flex items-center gap-2 px-6 py-4 text-base text-[var(--color-muted)] hover:text-[var(--color-bg)] transition-colors">
+        <span>Join free community</span>
+        <Icon name="ph:users-bold" class="size-4" />
+      </a>
+    </div>
+
+    <!-- Social proof strip -->
+    <div data-hero-text class="mt-16 flex flex-wrap items-center gap-8">
+      <div class="flex -space-x-3">
+        {[1,2,3,4,5].map((i) => (
+          <div class="w-9 h-9 rounded-full border-2 border-[#050B14] flex items-center justify-center text-xs font-bold" style={`background: linear-gradient(${i * 72}deg, #4d65ff, #00D084); color: white;`}>
+            {String.fromCharCode(64 + i)}
+          </div>
+        ))}
+      </div>
+      <div>
+        <div class="flex items-center gap-1 mb-1">
+          {[1,2,3,4,5].map(() => (
+            <Icon name="ph:star-fill" class="size-3.5 text-[#C9A84C]" />
+          ))}
+        </div>
+        <p class="text-xs text-[var(--color-muted)]">Trusted by <strong class="text-[var(--color-bg)]">5,900+</strong> SEO professionals</p>
+      </div>
+      <div class="hidden sm:block w-px h-10 bg-[var(--color-border)]"></div>
+      <div class="hidden sm:flex items-center gap-6">
+        <div>
+          <span class="stat-value text-2xl font-bold">5.2x</span>
+          <p class="text-xs text-[var(--color-muted)] mt-0.5">avg. ranking improvement</p>
+        </div>
+        <div>
+          <span class="stat-value text-2xl font-bold">100+</span>
+          <p class="text-xs text-[var(--color-muted)] mt-0.5">tutorials and guides</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+    <span class="font-mono text-xs text-[var(--color-muted)] tracking-widest uppercase">Scroll</span>
+    <div class="w-px h-12 bg-gradient-to-b from-[var(--color-muted)] to-transparent"></div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+
+  function initHero() {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-hero-text]', {
+        y: 50,
+        opacity: 0,
+        duration: 1.2,
+        stagger: 0.1,
+        ease: 'power3.out',
+        delay: 0.2,
+      });
+    });
+    document.addEventListener('astro:after-swap', () => ctx.revert(), { once: true });
+  }
+
+  document.addEventListener('astro:page-load', initHero);
+</script>

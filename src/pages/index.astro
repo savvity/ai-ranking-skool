@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/sections/Navbar.astro';
+import Hero from '../components/sections/Hero.astro';
+import Stats from '../components/sections/Stats.astro';
+import Features from '../components/sections/Features.astro';
+import Philosophy from '../components/sections/Philosophy.astro';
+import Protocol from '../components/sections/Protocol.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import Footer from '../components/sections/Footer.astro';
+import { homePageSchema, faqSchema } from '../lib/schema';
+import { brand } from '../data/brand';
+
+const schema = homePageSchema({
+  name: brand.name,
+  description: brand.description,
+  url: brand.url,
+  logo: brand.logo,
+  ogImage: '/images/og-default.webp',
+});
+
+const faqs = faqSchema([
+  { question: "What exactly is AI Ranking Skool?", answer: "AI Ranking Skool is a premium learning community focused on AI-powered SEO. It includes 100+ tutorials, live Q&A sessions with founder Nico, automation playbooks, and a community of 5,900+ SEO professionals all learning to rank in AI-powered search engines like ChatGPT, Google, Perplexity, and Claude." },
+  { question: "How is this different from regular SEO courses?", answer: "Traditional SEO courses focus on Google only. AI Ranking Skool teaches you how to rank across all AI-powered search platforms, how to build entity authority that AI systems cite, and how to automate your workflows." },
+  { question: "Do I need technical SEO experience to join?", answer: "No. Members range from complete beginners to seasoned SEO professionals. The tutorials are structured so beginners can follow along while advanced members find deep tactical value." },
+  { question: "How quickly can I expect to see results?", answer: "Members regularly report ranking improvements within 14-30 days. Many members see ChatGPT citations within the first week of following the citation optimization framework." },
+  { question: "Can I cancel my premium membership anytime?", answer: "Yes, absolutely. There are no contracts or commitments. Cancel anytime directly from your Skool account settings." },
+]);
+---
+
+<BaseLayout
+  title="AI Ranking Skool — Rank #1 in AI-Powered Search"
+  description="Master AI-driven SEO strategies and automation used by 5,900+ members. Learn to rank in ChatGPT, Google, and Perplexity with AI Ranking Skool."
+  schema={[schema, faqs]}
+>
+  <Navbar />
+  <Hero />
+  <Stats />
+  <Features />
+  <Philosophy />
+  <Protocol />
+  <Testimonials />
+  <Pricing />
+  <FAQ />
+  <Footer />
+</BaseLayout>

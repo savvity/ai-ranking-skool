@@ -1,0 +1,91 @@
+---
+---
+
+<section class="relative py-40 px-6 md:px-12 overflow-hidden bg-[var(--color-surface)]">
+  <!-- Texture background -->
+  <img
+    src="/images/texture-bg.webp"
+    class="absolute inset-0 w-full h-full object-cover opacity-8 mix-blend-luminosity"
+    alt=""
+    loading="lazy"
+  />
+
+  <!-- Gradient overlays -->
+  <div class="absolute inset-0 bg-gradient-to-b from-[var(--color-primary)] via-transparent to-[var(--color-primary)]"></div>
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(77,101,255,0.08), transparent);"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-5xl mx-auto text-center">
+    <p class="font-mono text-xs text-[#4d65ff] tracking-widest uppercase mb-10" data-fade-up>The philosophy</p>
+
+    <!-- Word-by-word headline -->
+    <h2 class="font-heading font-black text-4xl md:text-6xl lg:text-7xl text-[var(--color-bg)] leading-tight tracking-tight mb-10">
+      <span class="manifesto-word">SEO</span>
+      <span class="manifesto-word"> isn't </span>
+      <span class="manifesto-word">dead.</span>
+      <br />
+      <span class="manifesto-word font-drama italic" style="background: linear-gradient(135deg, #4d65ff, #00D084); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">It evolved.</span>
+    </h2>
+
+    <div class="max-w-3xl mx-auto space-y-6 text-lg text-[var(--color-muted)] leading-relaxed" data-fade-up>
+      <p>
+        Google isn't the only search engine anymore. ChatGPT, Perplexity, Claude, and Gemini answer millions of queries daily — and they cite sources. <strong class="text-[var(--color-bg)]">The question is: will they cite you?</strong>
+      </p>
+      <p>
+        AI Ranking Skool teaches the new rules: how to structure content for AI citation, how to build entity authority, and how to automate the workflows that make it repeatable.
+      </p>
+    </div>
+
+    <!-- Contrast statements -->
+    <div class="grid md:grid-cols-3 gap-6 mt-20" data-fade-up>
+      {[
+        { before: 'Chasing algorithms', after: 'Building AI authority', icon: '→' },
+        { before: 'Guessing keywords', after: 'Semantic entity mapping', icon: '→' },
+        { before: 'Manual optimization', after: 'Automation-first SEO', icon: '→' },
+      ].map((item) => (
+        <div class="glass-card rounded-2xl p-6 text-left">
+          <p class="text-sm line-through text-[var(--color-muted)] opacity-60 mb-2">{item.before}</p>
+          <div class="flex items-center gap-2">
+            <span class="text-[#4d65ff]">{item.icon}</span>
+            <p class="text-sm font-semibold text-[var(--color-bg)]">{item.after}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import ScrollTrigger from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initPhilosophy() {
+    const ctx = gsap.context(() => {
+      const words = document.querySelectorAll('.manifesto-word');
+
+      gsap.from(words, {
+        scrollTrigger: { trigger: '.manifesto-word', start: 'top 80%' },
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+      });
+
+      gsap.from('[data-fade-up]', {
+        scrollTrigger: { trigger: '[data-fade-up]', start: 'top 85%' },
+        y: 24,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power3.out',
+      });
+    });
+
+    document.addEventListener('astro:after-swap', () => ctx.revert(), { once: true });
+  }
+
+  document.addEventListener('astro:page-load', initPhilosophy);
+</script>

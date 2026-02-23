@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/sections/Navbar.astro';
+import Footer from '../components/sections/Footer.astro';
+import { Icon } from 'astro-icon/components';
+import { homePageSchema } from '../lib/schema';
+import { brand } from '../data/brand';
+
+const schema = homePageSchema({
+  name: brand.name,
+  description: 'Explore the AI Ranking Skool communities — free and premium learning environments for AI-powered SEO.',
+  url: brand.url,
+  logo: brand.logo,
+  ogImage: '/images/og-default.webp',
+});
+---
+
+<BaseLayout
+  title="Communities — AI Ranking Skool"
+  description="Choose your AI Ranking Skool community. Free or premium — both include world-class AI SEO education, automation playbooks, and expert support."
+  schema={schema}
+>
+  <Navbar />
+
+  <main class="pt-40 pb-32 px-6 md:px-12">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="text-center mb-20">
+        <p class="font-mono text-xs text-[#4d65ff] tracking-widest uppercase mb-4">Communities</p>
+        <h1 class="font-heading font-black text-5xl md:text-7xl text-[var(--color-bg)] leading-tight tracking-tight mb-6">
+          Find your
+          <span class="font-drama italic block" style="background: linear-gradient(135deg, #4d65ff, #00D084); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">access level.</span>
+        </h1>
+        <p class="text-lg text-[var(--color-muted)] max-w-xl mx-auto">
+          Start free. Upgrade when ready. No pressure, no contracts — just results.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        {[
+          {
+            name: 'Free Community',
+            price: 'Free forever',
+            color: '#4d65ff',
+            href: 'https://www.skool.com/ai-ranking',
+            members: '5,900+',
+            features: [
+              'Beginner-friendly AI SEO tutorials',
+              'Weekly strategy posts',
+              'Community discussions',
+              'Blog and free tools access',
+              'Foundational automation guides',
+            ],
+            cta: 'Join Free',
+            featured: false,
+          },
+          {
+            name: 'Premium Community',
+            price: '$47/month',
+            color: '#00D084',
+            href: 'https://www.skool.com/ai-ranking-premium',
+            members: '500+',
+            features: [
+              'Full 100+ tutorial library',
+              'Live weekly Q&A with Nico',
+              'Advanced automation playbooks',
+              'Done-for-you content templates',
+              'Expert strategy review sessions',
+              'Priority support and feedback',
+              'Early access to new methods',
+            ],
+            cta: 'Get Access Now',
+            featured: true,
+          },
+        ].map((tier) => (
+          <div class={`rounded-[2rem] p-10 flex flex-col gap-8 relative overflow-hidden border ${tier.featured ? 'bg-[var(--color-surface)] border-[rgba(0,208,132,0.4)]' : 'glass-card border-[var(--color-border)]'}`}>
+            {tier.featured && (
+              <div class="absolute top-0 right-0 w-48 h-48 rounded-full blur-3xl opacity-10" style={`background: ${tier.color};`}></div>
+            )}
+
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <p class="font-mono text-xs tracking-widest uppercase" style={`color: ${tier.color};`}>{tier.name}</p>
+                <span class="text-xs font-mono px-3 py-1 rounded-full" style={`color: ${tier.color}; background: ${tier.color}15; border: 1px solid ${tier.color}30;`}>{tier.members} members</span>
+              </div>
+              <p class="font-heading font-black text-4xl text-[var(--color-bg)]">{tier.price}</p>
+            </div>
+
+            <ul class="space-y-3 flex-1">
+              {tier.features.map((f) => (
+                <li class="flex items-start gap-3 text-sm">
+                  <Icon name="ph:check-circle-fill" class="size-4 shrink-0 mt-0.5" style={`color: ${tier.color};`} />
+                  <span class="text-[var(--color-bg)] opacity-80">{f}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={tier.href}
+              class={`w-full text-center py-4 rounded-xl font-semibold text-sm transition-all duration-300 ${tier.featured ? 'text-white' : 'border border-[rgba(77,101,255,0.4)] text-[var(--color-bg)] hover:bg-[rgba(77,101,255,0.1)]'}`}
+              style={tier.featured ? `background: linear-gradient(135deg, ${tier.color}, #4d65ff);` : ''}
+            >
+              {tier.cta}
+            </a>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

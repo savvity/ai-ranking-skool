@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* BRAND PALETTE — AI Ranking Skool */
+  --color-primary: #050B14;
+  --color-surface: #0D1826;
+  --color-accent: #4d65ff;
+  --color-green: #00D084;
+  --color-bg: #F0EFF4;
+  --color-dark: #050B14;
+  --color-muted: #8892a4;
+  --color-border: rgba(77, 101, 255, 0.15);
+
+  /* TYPOGRAPHY — Midnight Luxe adapted */
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-drama: 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer components {
+  /* Global noise overlay for cinematic texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* Magnetic button base */
+  .btn-magnetic {
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+    position: relative;
+  }
+  .btn-magnetic:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 40px rgba(77, 101, 255, 0.35);
+  }
+  .btn-magnetic .btn-bg {
+    position: absolute;
+    inset: 0;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .btn-magnetic:hover .btn-bg {
+    transform: translateY(0);
+  }
+
+  /* Green CTA variant */
+  .btn-green {
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+    position: relative;
+  }
+  .btn-green:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 40px rgba(0, 208, 132, 0.35);
+  }
+
+  /* Card lift effect */
+  .card-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px -12px rgba(77, 101, 255, 0.2);
+    border-color: rgba(77, 101, 255, 0.4);
+  }
+
+  /* Glass card surface */
+  .glass-card {
+    background: rgba(13, 24, 38, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(77, 101, 255, 0.15);
+  }
+
+  /* Glow text */
+  .glow-blue {
+    text-shadow: 0 0 40px rgba(77, 101, 255, 0.5);
+  }
+  .glow-green {
+    text-shadow: 0 0 40px rgba(0, 208, 132, 0.5);
+  }
+
+  /* Stat counter */
+  .stat-value {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    background: linear-gradient(135deg, #4d65ff, #00D084);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Nav link hover */
+  .nav-link {
+    transition: color 0.2s ease, transform 0.2s ease;
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #4d65ff, #00D084);
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+  .nav-link:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@utility fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+@utility fade-in {
+  opacity: 0;
+}

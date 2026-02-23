@@ -1,0 +1,79 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<nav id="navbar" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl transition-all duration-500">
+  <div id="navbar-inner" class="flex items-center justify-between px-6 py-4 rounded-2xl transition-all duration-500 border border-transparent">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 group">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#4d65ff] to-[#00D084] flex items-center justify-center">
+        <Icon name="ph:ranking-bold" class="size-4 text-white" />
+      </div>
+      <span class="font-heading font-700 text-[var(--color-bg)] text-sm tracking-tight">AI Ranking <span class="text-[#4d65ff]">Skool</span></span>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="/" class="nav-link text-sm text-[var(--color-muted)] hover:text-[var(--color-bg)]">Home</a>
+      <a href="/about/" class="nav-link text-sm text-[var(--color-muted)] hover:text-[var(--color-bg)]">About</a>
+      <a href="/communities/" class="nav-link text-sm text-[var(--color-muted)] hover:text-[var(--color-bg)]">Communities</a>
+      <a href="/blog/" class="nav-link text-sm text-[var(--color-muted)] hover:text-[var(--color-bg)]">Blog</a>
+    </div>
+
+    <!-- CTA -->
+    <div class="hidden md:flex items-center gap-3">
+      <a href="https://www.skool.com/ai-ranking" class="btn-magnetic text-sm font-medium px-5 py-2.5 rounded-xl border border-[rgba(77,101,255,0.4)] text-[var(--color-bg)] hover:bg-[rgba(77,101,255,0.1)] transition-colors">
+        Free Access
+      </a>
+      <a href="https://www.skool.com/ai-ranking-premium" class="btn-green text-sm font-semibold px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#4d65ff] to-[#00D084] text-white relative overflow-hidden">
+        <span class="relative z-10">Get Access Now</span>
+      </a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button id="menu-btn" class="md:hidden p-2 text-[var(--color-muted)] hover:text-[var(--color-bg)] transition-colors" aria-label="Open menu">
+      <Icon name="ph:list-bold" class="size-6" />
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden hidden mt-2 glass-card rounded-2xl p-6 space-y-4">
+    <a href="/" class="block text-sm text-[var(--color-muted)] hover:text-[var(--color-bg)] transition-colors">Home</a>
+    <a href="/about/" class="block text-sm text-[var(--color-muted)] hover:text-[var(--color-bg)] transition-colors">About</a>
+    <a href="/communities/" class="block text-sm text-[var(--color-muted)] hover:text-[var(--color-bg)] transition-colors">Communities</a>
+    <a href="/blog/" class="block text-sm text-[var(--color-muted)] hover:text-[var(--color-bg)] transition-colors">Blog</a>
+    <div class="pt-4 border-t border-[var(--color-border)] space-y-3">
+      <a href="https://www.skool.com/ai-ranking" class="block text-center text-sm font-medium px-5 py-3 rounded-xl border border-[rgba(77,101,255,0.4)] text-[var(--color-bg)]">Free Access</a>
+      <a href="https://www.skool.com/ai-ranking-premium" class="block text-center text-sm font-semibold px-5 py-3 rounded-xl bg-gradient-to-r from-[#4d65ff] to-[#00D084] text-white">Get Access Now</a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const navbar = document.getElementById('navbar-inner');
+  const hero = document.querySelector('[data-hero-sentinel]') as Element | null;
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  // Scroll behavior
+  if (hero && navbar) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          navbar.classList.remove('bg-[#050B14]/90', 'backdrop-blur-xl', 'border-[rgba(77,101,255,0.15)]', 'shadow-lg');
+        } else {
+          navbar.classList.add('bg-[#050B14]/90', 'backdrop-blur-xl', 'border-[rgba(77,101,255,0.15)]', 'shadow-lg');
+        }
+      },
+      { threshold: 0 }
+    );
+    observer.observe(hero);
+  }
+
+  // Mobile menu
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  }
+</script>
